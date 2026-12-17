@@ -269,7 +269,7 @@ export function UploadPage() {
               <ul className="flex flex-col gap-1">
                 {SAMPLE_FILES.map((s) => (
                   <li key={s.file}>
-                    <a href={`/sample-data/${s.file}`} download className="-mx-2 flex items-start gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-navy-700/50">
+                    <a href={`${import.meta.env.BASE_URL}sample-data/${s.file}`} download className="-mx-2 flex items-start gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-navy-700/50">
                       <Download aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-faint" />
                       <span className="text-sm">
                         {s.label}

@@ -56,7 +56,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-positive px-4 py-2 text-sm font-semibold text-navy-950">
             Reload
           </button>
-          <a href="/" className="rounded-lg border border-navy-600 px-4 py-2 text-sm font-medium">
+          <a href={import.meta.env.BASE_URL} className="rounded-lg border border-navy-600 px-4 py-2 text-sm font-medium">
             Dashboard
           </a>
         </div>

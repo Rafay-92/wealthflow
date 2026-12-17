@@ -17,7 +17,9 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:4173',
-    channel: 'msedge',
+    // Defaults to the installed Microsoft Edge. CI sets PW_CHANNEL=chromium to use
+    // Playwright's own Chromium (install it once with `npx playwright install chromium`).
+    channel: process.env.PW_CHANNEL ?? 'msedge',
     headless: true,
     viewport: { width: 1280, height: 900 },
     reducedMotion: 'reduce',

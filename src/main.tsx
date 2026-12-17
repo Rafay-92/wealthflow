@@ -16,7 +16,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* BASE_URL is '/' locally and '/wealthflow/' on GitHub Pages (set by `vite build --base`). */}
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </StrictMode>,

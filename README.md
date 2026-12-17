@@ -1,5 +1,10 @@
 # WealthFlow
 
+[![CI](https://github.com/Rafay-92/wealthflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Rafay-92/wealthflow/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+**[▶ Try it now in your browser](https://rafay-92.github.io/wealthflow/)**: no install, no account, no sign-up.
+
 A personal finance analytics app for Canada. Import CSV bank statements and see where your money goes: spending by category, trends, monthly reports, subscriptions, net worth and plain-English insights. **All amounts are in Canadian dollars (CAD).**
 
 **Everything runs in your browser.** Statements are read on your device, data is stored only in this browser (IndexedDB), and the production build's Content Security Policy blocks connections to any other server.
@@ -23,11 +28,19 @@ All screenshots show the built-in fictional sample data.
 
 ## Getting started
 
+### Use it online (easiest)
+
+Open **https://rafay-92.github.io/wealthflow/** in any modern browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. You'll see fictional sample data first; go to **Import** to load a CSV statement, or download one of the sample files there to try it out.
+
+The website is just the app's files: your statements are read and stored **in your own browser**, never sent to GitHub or anyone else. Data saved on the website stays in that browser on that device. Use **Settings → Backup** to keep a copy or move it to another browser.
+
+### Run it on your own computer
+
 **Requirements:** [Node.js](https://nodejs.org) 20.19+ or 22.12+ (required by Vite 8), and npm.
 
 ```bash
-git clone https://github.com/Rafay-92/Wealthflow-.git
-cd Wealthflow-
+git clone https://github.com/Rafay-92/wealthflow.git
+cd wealthflow
 npm install
 npm run dev          # open http://localhost:5173
 ```
@@ -40,6 +53,16 @@ npm run preview      # serves dist/ at http://localhost:4173
 ```
 
 On Windows you can also double-click `Open WealthFlow.bat`, which builds the app and opens it at http://localhost:5173.
+
+### Host your own copy
+
+The repository deploys itself to GitHub Pages ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). To get your own site:
+
+1. Fork this repository.
+2. In your fork, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the "Deploy to GitHub Pages" workflow from the **Actions** tab). Your copy appears at `https://<your-username>.github.io/<repo-name>/`.
+
+The build uses the repository's name as the base path automatically, so a renamed fork works without code changes. Any other static host works too: run `npm run build -- --base=/your-path/` and serve `dist/`, with `index.html` as the fallback for unknown paths.
 
 ## Tech stack
 
@@ -119,7 +142,8 @@ Data flows one way: **lib → store → pages → components**. Pages only displ
 ## Testing
 
 - **Unit tests** (Vitest): `npm test`. These cover money parsing, dates, CSV parsing (including the real sample files), duplicates, categorization, analytics, recurring detection, reports and PDF content, insights, net worth, backups and database migrations.
-- **Browser tests** (Playwright, in [`e2e/`](e2e/)): `npm run test:e2e`. These build the app, start a fresh production server, and use your installed Microsoft Edge, so no browser download is needed. They cover every page, English and French imports with duplicates, transfers and totals, rules, PDF export, wealth, backup and restore, phone widths and keyboard access. **Any console error, crash or Content Security Policy violation fails the test automatically.** On macOS or Linux without Edge, change `channel: 'msedge'` in [`playwright.config.ts`](playwright.config.ts) to `'chrome'`, or remove it and run `npx playwright install chromium`.
+- **Browser tests** (Playwright, in [`e2e/`](e2e/)): `npm run test:e2e`. These build the app, start a fresh production server, and use your installed Microsoft Edge, so no browser download is needed. They cover every page, English and French imports with duplicates, transfers and totals, rules, PDF export, wealth, backup and restore, phone widths and keyboard access. **Any console error, crash or Content Security Policy violation fails the test automatically.** Without Edge (macOS, Linux), run `npx playwright install chromium` once, then `PW_CHANNEL=chromium npm run test:e2e` (or `PW_CHANNEL=chrome` to use an installed Chrome).
+- **Continuous integration:** every push and pull request runs lint, unit tests, the build and the browser tests on GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 - **Before a pull request:** `npm run lint && npm test && npm run build && npm run test:e2e`.
 
 ## Your data and privacy
@@ -154,7 +178,7 @@ In plain terms:
 The prototype keeps data local, but more is needed before real statements should go in it:
 
 1. **Data at rest is not encrypted.** Anyone with access to this browser profile can read it. Consider encrypting IndexedDB contents with a user passphrase (Web Crypto).
-2. **Deliver the CSP as an HTTP header** (it's currently a `<meta>` tag), and add `frame-ancestors 'none'`, HTTPS-only hosting and HSTS.
+2. **Deliver the CSP as an HTTP header** (it's currently a `<meta>` tag), and add `frame-ancestors 'none'`. GitHub Pages serves the site over HTTPS but doesn't allow custom headers, so this needs a host that does (for example Netlify or Cloudflare Pages).
 3. **Supply chain:** keep `npm audit` clean, pin dependency versions, and review updates.
 4. **A security review** of the import path (untrusted CSV input), the PDF generation and the backup file handling. Backups are already validated before restoring, and restoring is all-or-nothing.
 5. **Backups contain plain-text financial data.** Users need clear guidance, or the backups should be encrypted.
