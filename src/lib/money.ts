@@ -114,6 +114,9 @@ const compactFormatter = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
   currency: CURRENCY,
   notation: 'compact',
+  // Both limits explicit: left to defaults, older ICU versions (Node 22, some
+  // browsers) print "$0.0" where newer ones print "$0".
+  minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 })
 
