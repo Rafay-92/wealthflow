@@ -3,7 +3,7 @@
 [![CI](https://github.com/Rafay-92/wealthflow/actions/workflows/ci.yml/badge.svg)](https://github.com/Rafay-92/wealthflow/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**[▶ Try it now in your browser](https://rafay-92.github.io/wealthflow/)**: no install, no account, no sign-up.
+**[▶ Try it now in your browser](https://wealthflow-lilac.vercel.app)**: no install, no account, no sign-up.
 
 A personal finance analytics app for Canada. Import CSV bank statements and see where your money goes: spending by category, trends, monthly reports, subscriptions, net worth and plain-English insights. **All amounts are in Canadian dollars (CAD).**
 
@@ -30,9 +30,11 @@ All screenshots show the built-in fictional sample data.
 
 ### Use it online (easiest)
 
-Open **https://rafay-92.github.io/wealthflow/** in any modern browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. You'll see fictional sample data first; go to **Import** to load a CSV statement, or download one of the sample files there to try it out.
+Open **https://wealthflow-lilac.vercel.app** in any modern browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. You'll see fictional sample data first; go to **Import** to load a CSV statement, or download one of the sample files there to try it out.
 
 The website is just the app's files: your statements are read and stored **in your own browser**, never sent to GitHub or anyone else. Data saved on the website stays in that browser on that device. Use **Settings → Backup** to keep a copy or move it to another browser.
+
+A mirror runs on GitHub Pages at https://rafay-92.github.io/wealthflow/. It's the same app, but the Vercel site is more secure: it sends the security policy as real HTTP headers (see [`vercel.json`](vercel.json)), which GitHub Pages can't. Each address keeps its own separate data.
 
 ### Run it on your own computer
 
@@ -56,7 +58,9 @@ On Windows you can also double-click `Open WealthFlow.bat`, which builds the app
 
 ### Host your own copy
 
-The repository deploys itself to GitHub Pages ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). To get your own site:
+**On Vercel:** import your fork at [vercel.com/new](https://vercel.com/new). [`vercel.json`](vercel.json) already holds the build settings, page routing and security headers, so no configuration is needed.
+
+**On GitHub Pages:** the repository deploys itself to GitHub Pages ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). To get your own site:
 
 1. Fork this repository.
 2. In your fork, open **Settings → Pages** and set **Source** to **GitHub Actions**.
@@ -178,7 +182,7 @@ In plain terms:
 The prototype keeps data local, but more is needed before real statements should go in it:
 
 1. **Data at rest is not encrypted.** Anyone with access to this browser profile can read it. Consider encrypting IndexedDB contents with a user passphrase (Web Crypto).
-2. **Deliver the CSP as an HTTP header** (it's currently a `<meta>` tag), and add `frame-ancestors 'none'`. GitHub Pages serves the site over HTTPS but doesn't allow custom headers, so this needs a host that does (for example Netlify or Cloudflare Pages).
+2. **Security headers:** done on Vercel. [`vercel.json`](vercel.json) sends the CSP as an HTTP header with `frame-ancestors 'none'`, plus HSTS, `X-Frame-Options`, `nosniff`, `no-referrer` and a restrictive `Permissions-Policy`, and a test keeps it in step with the `<meta>` policy. GitHub Pages can't send custom headers, so the Pages mirror relies on the `<meta>` tag alone. Another host needs the same headers configured.
 3. **Supply chain:** keep `npm audit` clean, pin dependency versions, and review updates.
 4. **A security review** of the import path (untrusted CSV input), the PDF generation and the backup file handling. Backups are already validated before restoring, and restoring is all-or-nothing.
 5. **Backups contain plain-text financial data.** Users need clear guidance, or the backups should be encrypted.
